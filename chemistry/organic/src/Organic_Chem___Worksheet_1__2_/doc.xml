@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pdf2xml SYSTEM "pdf2xml.dtd">
+
+<pdf2xml producer="poppler" version="26.01.0">
+<page number="1" position="absolute" top="0" left="0" height="1188" width="918">
+	<fontspec id="0" size="18" family="BCDEEE+GillSansMT" color="#000000"/>
+	<fontspec id="1" size="18" family="BCDFEE+GillSansMT" color="#000000"/>
+	<fontspec id="2" size="18" family="BCDGEE+GillSansMT" color="#000000"/>
+	<fontspec id="3" size="18" family="BCDHEE+Wingdings" color="#000000"/>
+	<fontspec id="4" size="18" family="BCDIEE+GillSansMT" color="#000000"/>
+<image top="180" left="108" width="702" height="239" src="doc-1_1.jpg"/>
+<image top="507" left="108" width="702" height="381" src="doc-1_2.jpg"/>
+<text top="108" left="108" width="249" height="21" font="0"><b>ORGANIC – WORKSHEET 1</b></text>
+<text top="108" left="357" width="5" height="21" font="1"><b> </b></text>
+<text top="144" left="108" width="448" height="21" font="2">NOTE: SHOW ALL WORKINGS IN SKELETAL FORMULA </text>
+<text top="145" left="556" width="15" height="20" font="3">☺</text>
+<text top="144" left="571" width="5" height="21" font="2"> </text>
+<text top="144" left="576" width="5" height="21" font="4"> </text>
+<text top="402" left="810" width="5" height="21" font="4"> </text>
+<text top="435" left="108" width="5" height="21" font="4"> </text>
+<text top="471" left="108" width="5" height="21" font="4"> </text>
+<text top="871" left="810" width="5" height="21" font="4"> </text>
+<text top="903" left="108" width="5" height="21" font="4"> </text>
+</page>
+<page number="2" position="absolute" top="0" left="0" height="1188" width="918">
+	<fontspec id="5" size="18" family="BCDJEE+ArialMT" color="#000000"/>
+<image top="108" left="108" width="647" height="264" src="doc-2_1.jpg"/>
+<text top="355" left="755" width="5" height="21" font="4"> </text>
+<text top="388" left="108" width="5" height="21" font="4"> </text>
+<text top="424" left="108" width="632" height="21" font="2">Draw these structures (in skeletal): and for each write the molecular formula, and the </text>
+<text top="448" left="108" width="131" height="21" font="2">structural formula</text>
+<text top="448" left="240" width="5" height="21" font="4"> </text>
+<text top="484" left="135" width="13" height="21" font="2">a)</text>
+<text top="484" left="149" width="5" height="20" font="5"> </text>
+<text top="484" left="162" width="80" height="21" font="2">Pent-2-ene</text>
+<text top="484" left="242" width="5" height="21" font="4"> </text>
+<text top="508" left="135" width="15" height="21" font="2">b)</text>
+<text top="509" left="150" width="5" height="20" font="5"> </text>
+<text top="508" left="162" width="154" height="21" font="2">2 methyl propan-2-ol</text>
+<text top="508" left="317" width="5" height="21" font="4"> </text>
+<text top="532" left="135" width="14" height="21" font="2">c)</text>
+<text top="533" left="149" width="5" height="20" font="5"> </text>
+<text top="532" left="162" width="98" height="21" font="2">Pentan-2-one</text>
+<text top="532" left="260" width="5" height="21" font="4"> </text>
+<text top="569" left="108" width="5" height="21" font="4"> </text>
+<text top="605" left="108" width="556" height="21" font="2">Draw chain isomers of Hexane (draw all in skeletal, then name each as well)</text>
+<text top="605" left="664" width="5" height="21" font="4"> </text>
+<text top="641" left="108" width="5" height="21" font="4"> </text>
+</page>
+<page number="3" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="108" left="108" width="702" height="412" src="doc-3_1.jpg"/>
+<text top="504" left="810" width="5" height="21" font="4"> </text>
+</page>
+</pdf2xml>

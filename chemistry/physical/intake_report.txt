@@ -1,0 +1,25 @@
+
+=== PDF Rate of Reactions - Worksheet.pdf -> src/Rate_of_Reactions_Worksheet  (23 pages, 53 images)
+  p1: images=['doc-1_1.png', 'doc-1_2.jpg']  text: RATE OF REACTION – WORKSHEET 1.Multiple choice questions: 9701/11/ON/25:
+  p2: images=['doc-2_1.png', 'doc-2_2.png']  text: Ans: C,A
+  p3: images=['doc-3_1.png', 'doc-3_2.png']  text: 9701/12/ON/25: Ans: B,C
+  p4: images=['doc-4_1.png', 'doc-4_2.png', 'doc-4_3.png']  text: 9701/13/ON/25: Ans: A 9701/11/MJ/25:
+  p5: images=['doc-5_1.png', 'doc-5_2.png', 'doc-5_3.png']  text: 9701/11/MJ/25: Ans: B
+  p6: images=['doc-6_1.png', 'doc-6_2.png', 'doc-6_3.png']  text: 9701/12/MJ/25:
+  p7: images=['doc-7_1.png', 'doc-7_2.png']  text: Ans: D,C,D
+  p8: images=['doc-8_1.png', 'doc-8_2.png']  text: 9701/13/MJ/25:
+  p9: images=['doc-9_1.png', 'doc-9_2.png']  text: Ans: C,C
+  p10: images=['doc-10_1.png', 'doc-10_2.png', 'doc-10_3.png']  text: 9701/12/FM/25: Ans: D,D
+  p11: images=['doc-11_1.png', 'doc-11_2.png']  text: 9701/11/ON/24:
+  p12: images=['doc-12_1.png', 'doc-12_2.png']  text: Ans: A,A
+  p13: images=['doc-13_1.png', 'doc-13_2.png']  text: 9701/12/ON/24: Ans: D,D
+  p14: images=['doc-14_1.png', 'doc-14_2.png', 'doc-14_3.png']  text: 9701/11/MJ/24:
+  p15: images=['doc-15_1.png', 'doc-15_2.png']  text: Ans: B,C 9701/12/MJ/24:
+  p16: images=['doc-16_1.png', 'doc-16_2.png', 'doc-16_3.png']  text: Ans: D,B 9701/12/FM/24: Ans: A
+  p17: images=['doc-17_1.png', 'doc-17_2.png']  text: 2.Structured Questions: 9701/22/FM/24
+  p18: images=['doc-18_1.png', 'doc-18_2.png']  text: 9701/23/MJ/24
+  p19: images=['doc-19_1.png', 'doc-19_2.png']  text: (none — scanned/image-only)
+  p20: images=['doc-20_1.png', 'doc-20_2.png']  text: 9701/21/MJ/25:
+  p21: images=['doc-21_1.png', 'doc-21_2.png']  text: (none — scanned/image-only)
+  p22: images=['doc-22_1.png', 'doc-22_2.png', 'doc-22_3.png']  text: Marking schemes: Question 1: Question 2:
+  p23: images=['doc-23_1.png', 'doc-23_2.png']  text: Question 3:
