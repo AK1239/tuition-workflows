@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pdf2xml SYSTEM "pdf2xml.dtd">
+
+<pdf2xml producer="poppler" version="26.01.0">
+<page number="1" position="absolute" top="0" left="0" height="1188" width="918">
+	<fontspec id="0" size="14" family="BCDEEE+Aptos" color="#000000"/>
+	<fontspec id="1" size="14" family="BCDFEE+Aptos" color="#000000"/>
+	<fontspec id="2" size="18" family="BCDFEE+Aptos" color="#000000"/>
+	<fontspec id="3" size="18" family="BCDGEE+GillSansMT" color="#000000"/>
+	<fontspec id="4" size="18" family="BCDHEE+GillSansMT" color="#000000"/>
+	<fontspec id="5" size="20" family="BCDHEE+GillSansMT" color="#000000"/>
+<image top="144" left="108" width="702" height="437" src="doc-1_1.jpg"/>
+<text top="1096" left="343" width="231" height="16" font="0">© Akil Chem Tuitions | +255 783 845 395</text>
+<text top="1096" left="575" width="3" height="16" font="1"> </text>
+<text top="1112" left="108" width="4" height="22" font="2"> </text>
+<text top="108" left="108" width="212" height="21" font="3">ORGANIC WORKSHEET 2:</text>
+<text top="108" left="320" width="5" height="21" font="4"> </text>
+<text top="564" left="810" width="5" height="23" font="5"> </text>
+<text top="582" left="108" width="5" height="21" font="4"> </text>
+<text top="619" left="108" width="5" height="21" font="4"> </text>
+</page>
+<page number="2" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="108" left="108" width="678" height="559" src="doc-2_1.jpg"/>
+<text top="1096" left="343" width="231" height="16" font="0">© Akil Chem Tuitions | +255 783 845 395</text>
+<text top="1096" left="575" width="3" height="16" font="1"> </text>
+<text top="1112" left="108" width="4" height="22" font="2"> </text>
+<text top="650" left="786" width="5" height="23" font="5"> </text>
+<text top="668" left="108" width="5" height="23" font="5"> </text>
+<text top="690" left="108" width="5" height="23" font="5"> </text>
+<text top="713" left="108" width="5" height="23" font="5"> </text>
+<text top="735" left="108" width="5" height="23" font="5"> </text>
+<text top="758" left="108" width="5" height="23" font="5"> </text>
+<text top="781" left="108" width="5" height="23" font="5"> </text>
+</page>
+<page number="3" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="108" left="108" width="702" height="382" src="doc-3_1.png"/>
+<image top="558" left="108" width="702" height="456" src="doc-3_2.png"/>
+<text top="1096" left="343" width="231" height="16" font="0">© Akil Chem Tuitions | +255 783 845 395</text>
+<text top="1096" left="575" width="3" height="16" font="1"> </text>
+<text top="1112" left="108" width="4" height="22" font="2"> </text>
+<text top="473" left="810" width="5" height="23" font="5"> </text>
+<text top="491" left="108" width="5" height="23" font="5"> </text>
+<text top="513" left="108" width="5" height="23" font="5"> </text>
+<text top="536" left="108" width="5" height="23" font="5"> </text>
+<text top="997" left="810" width="5" height="23" font="5"> </text>
+<text top="1015" left="108" width="5" height="23" font="5"> </text>
+<text top="1037" left="108" width="5" height="23" font="5"> </text>
+</page>
+<page number="4" position="absolute" top="0" left="0" height="1188" width="918">
+	<fontspec id="6" size="20" family="BCDGEE+GillSansMT" color="#000000"/>
+<image top="153" left="108" width="702" height="833" src="doc-4_1.jpg"/>
+<text top="1096" left="343" width="231" height="16" font="0">© Akil Chem Tuitions | +255 783 845 395</text>
+<text top="1096" left="575" width="3" height="16" font="1"> </text>
+<text top="1112" left="108" width="4" height="22" font="2"> </text>
+<text top="108" left="108" width="127" height="23" font="6">Re-attempt this:</text>
+<text top="108" left="235" width="5" height="23" font="5"> </text>
+<text top="130" left="108" width="5" height="23" font="5"> </text>
+<text top="970" left="810" width="5" height="23" font="5"> </text>
+<text top="988" left="108" width="5" height="23" font="5"> </text>
+<text top="1010" left="108" width="5" height="21" font="4"> </text>
+</page>
+<page number="5" position="absolute" top="0" left="0" height="1188" width="918">
+	<fontspec id="7" size="20" family="BCDIEE+Sylfaen" color="#000000"/>
+<image top="108" left="108" width="702" height="178" src="doc-5_1.jpg"/>
+<image top="359" left="108" width="702" height="544" src="doc-5_2.jpg"/>
+<text top="1096" left="343" width="231" height="16" font="0">© Akil Chem Tuitions | +255 783 845 395</text>
+<text top="1096" left="575" width="3" height="16" font="1"> </text>
+<text top="1112" left="108" width="4" height="22" font="2"> </text>
+<text top="272" left="810" width="5" height="20" font="7"> </text>
+<text top="287" left="108" width="5" height="21" font="4"> </text>
+<text top="323" left="108" width="5" height="21" font="4"> </text>
+<text top="889" left="810" width="5" height="20" font="7"> </text>
+<text top="904" left="108" width="5" height="21" font="4"> </text>
+</page>
+<page number="6" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="108" left="108" width="702" height="147" src="doc-6_1.jpg"/>
+<text top="1096" left="343" width="231" height="16" font="0">© Akil Chem Tuitions | +255 783 845 395</text>
+<text top="1096" left="575" width="3" height="16" font="1"> </text>
+<text top="1112" left="108" width="4" height="22" font="2"> </text>
+<text top="241" left="810" width="5" height="20" font="7"> </text>
+<text top="255" left="108" width="5" height="21" font="4"> </text>
+</page>
+</pdf2xml>

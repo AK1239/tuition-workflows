@@ -1,0 +1,37 @@
+# Akil Chem Tuitions — worksheet workflow (folder: ~/Projects/Tuition Workflows; not the separate "Tuition " folder)
+
+Owner: Akil (Tanzania). Turns worksheets/past-paper PDFs into clean study documents.
+
+## Standing rules (always apply)
+- Two outputs per job: (1) questions only, (2) questions with the answer directly below each question.
+- Structure: group by topic; inside each topic, MCQ first, then structured questions. Cover page + contents table; topic heading pages.
+- Font: Gill Sans (MT). Footer on EVERY page, bottom centre: "© Akil Chem Tuitions | +255 783 845 395".
+- No "Please note" boxes or similar notes.
+- Questions: use the original page images, cropped cleanly (no clipped figures, no dark scan bars).
+- Answers: official mark scheme when supplied; otherwise find the real CAIE paper/MS online; if not found, answer from own knowledge. Keep Cambridge mark-scheme style.
+- Drawings (structures, mechanisms, orbitals, graphs): draw them myself, handwritten look (blue ink #1b2a6b, jittered lines, Bradley Hand font, red curly arrows) when the mark scheme has none.
+- Skip duplicate questions across worksheets (keep once, mention it in the summary).
+- After building: verify footer count = page count, fonts, no answer text in questions-only file, no split answer boxes / blank gaps.
+- Always flag answers that are my own (no mark scheme) so Akil can review them.
+- Never add Co-Authored-By lines to commits.
+- "Structural formula" = condensed line form (CH3CH=CHCH2CH3); a drawn bonds-and-H diagram is a *displayed* formula and does not earn a structural-formula mark.
+- Marking a student's handwritten work: use .claude/skills/worksheet-marking/SKILL.md (marking/ has worked examples).
+- Fonts (Gill Sans, Bradley Hand) are macOS system fonts; PDFs are rendered with Chrome headless. See README.md to set up a new PC.
+
+## Layout
+- toolkit/       ink.py (drawing), mech.py (mechanisms), graphs.py (axes, Boltzmann curves, reaction profiles, dipole arrows), common.py (helpers), build_all.py (CSS + render)
+- chemistry/organic/   t_*.py topic modules (TITLE, SUB, ITEMS), src/ + dx/ extracted images, NOTES.md
+- output/<Subject>/<Topic>/   finished PDFs (set SUBFOLDER = "Subject/Topic" in config.py)
+
+## Commands
+- Intake: `python3 toolkit/intake.py <file|zip> <subject-dir> --topic "<Topic>" --key <short>`
+- Build (both PDFs + checks -> output/): `python3 toolkit/build.py chemistry/organic [--downloads]`
+- Procedure lives in the skill: .claude/skills/worksheet-qa/SKILL.md (use it for any new worksheet).
+- A new subject = new dir with config.py (TITLE, BLURB, FILENAME, TOPICS) + t_*.py topic files.
+
+- Restyle an existing finished Q&A HTML: put it in physics/<name>/doc.html with a config.py containing HTML = "doc.html"; build.py applies the house theme + footer.
+- Kinematics and Physical Quantities are done (physics/ folder, restyled).
+- Physical Chemistry (Ideal Gases, Bonding, Equilibria, Rate of Reactions) is done: chemistry/physical/ (own-answer list in its NOTES.md).
+
+## To do next
+- Answers bank for reusable answers/drawings.

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pdf2xml SYSTEM "pdf2xml.dtd">
+
+<pdf2xml producer="poppler" version="26.01.0">
+<page number="1" position="absolute" top="0" left="0" height="1188" width="918">
+	<fontspec id="0" size="16" family="BCDEEE+GillSansMT" color="#000000"/>
+	<fontspec id="1" size="16" family="BCDFEE+GillSansMT" color="#000000"/>
+	<fontspec id="2" size="16" family="BCDGEE+GillSansMT" color="#000000"/>
+	<fontspec id="3" size="16" family="BCDHEE+GillSansMT" color="#000000"/>
+	<fontspec id="4" size="16" family="BCDIEE+Aptos" color="#000000"/>
+	<fontspec id="5" size="16" family="BCDJEE+Aptos" color="#000000"/>
+<image top="247" left="108" width="702" height="293" src="doc-1_1.png"/>
+<image top="661" left="108" width="702" height="277" src="doc-1_2.png"/>
+<text top="108" left="108" width="314" height="19" font="0"><b>HALOGENOALKANES - WORKSHEET</b></text>
+<text top="108" left="422" width="5" height="19" font="1"><b> </b></text>
+<text top="141" left="108" width="5" height="19" font="2"> </text>
+<text top="161" left="108" width="180" height="19" font="3">1.Draw 1,1 dichloroethane</text>
+<text top="161" left="288" width="5" height="19" font="2"> </text>
+<text top="194" left="108" width="294" height="19" font="3">2.List down all reactions of halogenoalkanes</text>
+<text top="194" left="402" width="5" height="19" font="2"> </text>
+<text top="227" left="108" width="12" height="19" font="3">3.</text>
+<text top="227" left="120" width="3" height="20" font="4"> </text>
+<text top="525" left="810" width="3" height="20" font="5"> </text>
+<text top="555" left="108" width="702" height="19" font="3">4.What test is used for halide ions (Cl, Br, and Iodide ions) and what are the positive results for the test </text>
+<text top="575" left="108" width="139" height="19" font="3">(what color change?)</text>
+<text top="575" left="248" width="5" height="19" font="2"> </text>
+<text top="608" left="108" width="5" height="19" font="2"> </text>
+<text top="640" left="108" width="12" height="19" font="3">5.</text>
+<text top="640" left="120" width="3" height="20" font="4"> </text>
+<text top="923" left="810" width="3" height="20" font="5"> </text>
+<text top="952" left="108" width="3" height="20" font="5"> </text>
+</page>
+<page number="2" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="130" left="108" width="702" height="214" src="doc-2_1.png"/>
+<image top="413" left="108" width="702" height="258" src="doc-2_2.png"/>
+<text top="108" left="108" width="17" height="20" font="4">6. </text>
+<text top="329" left="810" width="3" height="20" font="5"> </text>
+<text top="358" left="108" width="3" height="20" font="5"> </text>
+<text top="391" left="108" width="17" height="20" font="4">7. </text>
+<text top="656" left="810" width="3" height="20" font="5"> </text>
+<text top="686" left="108" width="3" height="20" font="5"> </text>
+<text top="720" left="108" width="696" height="19" font="3">8.What are the 2 substitution mechanisms for nucleophilic substitution, and when does each take place?</text>
+<text top="720" left="804" width="5" height="19" font="2"> </text>
+<text top="752" left="108" width="5" height="19" font="2"> </text>
+<text top="785" left="108" width="520" height="19" font="3">9.What carbocation is more stable (primary, secondary, or tertiary) and why?</text>
+<text top="785" left="628" width="5" height="19" font="2"> </text>
+<text top="818" left="108" width="5" height="19" font="2"> </text>
+<text top="850" left="108" width="454" height="19" font="3">10.What are 2 problems associated with usage of halogenoalkanes? </text>
+<text top="850" left="562" width="5" height="19" font="2"> </text>
+</page>
+</pdf2xml>

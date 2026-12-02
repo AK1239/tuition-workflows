@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pdf2xml SYSTEM "pdf2xml.dtd">
+
+<pdf2xml producer="poppler" version="26.01.0">
+<page number="1" position="absolute" top="0" left="0" height="1188" width="918">
+	<fontspec id="0" size="16" family="BCDEEE+GillSansMT" color="#000000"/>
+	<fontspec id="1" size="16" family="BCDFEE+GillSansMT" color="#000000"/>
+<image top="141" left="108" width="702" height="313" src="doc-1_1.jpg"/>
+<image top="500" left="108" width="484" height="567" src="doc-1_2.jpg"/>
+<text top="108" left="108" width="34" height="19" font="0">Qn1:</text>
+<text top="108" left="142" width="5" height="19" font="1"> </text>
+<text top="439" left="810" width="5" height="19" font="1"> </text>
+<text top="467" left="108" width="34" height="19" font="0">Qn2:</text>
+<text top="467" left="142" width="5" height="19" font="1"> </text>
+<text top="1052" left="592" width="5" height="19" font="1"> </text>
+</page>
+<page number="2" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="141" left="108" width="668" height="403" src="doc-2_1.jpg"/>
+<text top="108" left="108" width="34" height="19" font="0">Qn3:</text>
+<text top="108" left="142" width="5" height="19" font="1"> </text>
+<text top="528" left="777" width="5" height="19" font="1"> </text>
+<text top="557" left="108" width="5" height="19" font="1"> </text>
+<text top="590" left="108" width="5" height="19" font="1"> </text>
+<text top="623" left="108" width="5" height="19" font="1"> </text>
+<text top="655" left="108" width="5" height="19" font="1"> </text>
+<text top="688" left="108" width="5" height="19" font="1"> </text>
+<text top="721" left="108" width="5" height="19" font="1"> </text>
+<text top="753" left="108" width="5" height="19" font="1"> </text>
+<text top="786" left="108" width="5" height="19" font="1"> </text>
+<text top="819" left="108" width="5" height="19" font="1"> </text>
+<text top="851" left="108" width="5" height="19" font="1"> </text>
+<text top="884" left="108" width="5" height="19" font="1"> </text>
+<text top="917" left="108" width="5" height="19" font="1"> </text>
+<text top="949" left="108" width="5" height="19" font="1"> </text>
+<text top="982" left="108" width="5" height="19" font="1"> </text>
+<text top="1015" left="108" width="5" height="19" font="1"> </text>
+<text top="1047" left="108" width="5" height="19" font="1"> </text>
+</page>
+<page number="3" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="141" left="108" width="601" height="575" src="doc-3_1.jpg"/>
+<text top="108" left="108" width="39" height="19" font="0">Qn 4:</text>
+<text top="108" left="146" width="5" height="19" font="1"> </text>
+<text top="700" left="709" width="5" height="19" font="1"> </text>
+<text top="729" left="108" width="5" height="19" font="1"> </text>
+<text top="762" left="108" width="5" height="19" font="1"> </text>
+<text top="794" left="108" width="5" height="19" font="1"> </text>
+<text top="827" left="108" width="5" height="19" font="1"> </text>
+<text top="860" left="108" width="5" height="19" font="1"> </text>
+<text top="892" left="108" width="5" height="19" font="1"> </text>
+<text top="925" left="108" width="5" height="19" font="1"> </text>
+<text top="958" left="108" width="5" height="19" font="1"> </text>
+<text top="991" left="108" width="5" height="19" font="1"> </text>
+<text top="1023" left="108" width="5" height="19" font="1"> </text>
+<text top="1056" left="108" width="5" height="19" font="1"> </text>
+</page>
+<page number="4" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="141" left="108" width="539" height="587" src="doc-4_1.jpg"/>
+<text top="108" left="108" width="39" height="19" font="0">Qn 5:</text>
+<text top="108" left="146" width="5" height="19" font="1"> </text>
+<text top="713" left="647" width="5" height="19" font="1"> </text>
+<text top="742" left="108" width="5" height="19" font="1"> </text>
+<text top="775" left="108" width="5" height="19" font="1"> </text>
+<text top="807" left="108" width="5" height="19" font="1"> </text>
+<text top="840" left="108" width="5" height="19" font="1"> </text>
+<text top="872" left="108" width="5" height="19" font="1"> </text>
+<text top="905" left="108" width="5" height="19" font="1"> </text>
+<text top="938" left="108" width="5" height="19" font="1"> </text>
+<text top="970" left="108" width="5" height="19" font="1"> </text>
+<text top="1003" left="108" width="5" height="19" font="1"> </text>
+<text top="1036" left="108" width="5" height="19" font="1"> </text>
+</page>
+<page number="5" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="141" left="108" width="583" height="557" src="doc-5_1.jpg"/>
+<text top="108" left="108" width="39" height="19" font="0">Qn 6:</text>
+<text top="108" left="146" width="5" height="19" font="1"> </text>
+<text top="682" left="691" width="5" height="19" font="1"> </text>
+<text top="711" left="108" width="5" height="19" font="1"> </text>
+<text top="744" left="108" width="5" height="19" font="1"> </text>
+<text top="777" left="108" width="5" height="19" font="1"> </text>
+<text top="809" left="108" width="5" height="19" font="1"> </text>
+<text top="842" left="108" width="5" height="19" font="1"> </text>
+<text top="875" left="108" width="5" height="19" font="1"> </text>
+<text top="907" left="108" width="5" height="19" font="1"> </text>
+<text top="940" left="108" width="5" height="19" font="1"> </text>
+<text top="973" left="108" width="5" height="19" font="1"> </text>
+<text top="1005" left="108" width="5" height="19" font="1"> </text>
+<text top="1037" left="108" width="5" height="19" font="1"> </text>
+</page>
+<page number="6" position="absolute" top="0" left="0" height="1188" width="918">
+<image top="141" left="108" width="477" height="615" src="doc-6_1.jpg"/>
+<text top="108" left="108" width="39" height="19" font="0">Qn 7:</text>
+<text top="108" left="146" width="5" height="19" font="1"> </text>
+<text top="740" left="585" width="5" height="19" font="1"> </text>
+</page>
+</pdf2xml>
