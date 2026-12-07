@@ -4,6 +4,7 @@ Run:  python3 marking/organic-ws1b/build_marking.py
 """
 import os, sys, shutil, random
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(HERE, "marked"), exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(HERE))
 ORG = os.path.join(ROOT, "chemistry", "organic")
 sys.path.insert(0, os.path.join(ROOT, "toolkit"))
@@ -185,5 +186,6 @@ print("pages", pages, okk)
 for m in msgs:
     print(" -", m)
 final = os.path.join(ROOT, "output", "Chemistry", "Organic Chemistry", "Organic Worksheet 1 - Marked (2).pdf")
+os.makedirs(os.path.dirname(final), exist_ok=True)
 shutil.copy(pdf, final)
 print(final)

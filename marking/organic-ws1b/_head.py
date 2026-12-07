@@ -4,6 +4,7 @@ Run:  python3 marking/organic-ws1/build_marking.py
 """
 import os, sys, shutil, random
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(HERE, "marked"), exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(HERE))
 ORG = os.path.join(ROOT, "chemistry", "organic")
 sys.path.insert(0, os.path.join(ROOT, "toolkit"))
