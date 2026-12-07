@@ -30,7 +30,7 @@ def to_pdf(html, pdf):
 
 
 def check(pdf, with_answers):
-    """returns (ok, [messages])"""
+    """returns (ok, [messages], pages). with_answers: True / False, or None for marked work (no answer checks)."""
     msgs, ok = [], True
     info = sh(["pdfinfo", pdf]).stdout
     pages = int(re.search(r"Pages:\s+(\d+)", info).group(1))
@@ -52,7 +52,7 @@ def check(pdf, with_answers):
     if with_answers and n_ans == 0:
         ok = False
         msgs.append("no ANSWER boxes found")
-    if not with_answers and n_ans:
+    if with_answers is False and n_ans:
         ok = False
         msgs.append(f"{n_ans} ANSWER label(s) leaked into questions-only file")
     if with_answers:

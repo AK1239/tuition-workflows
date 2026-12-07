@@ -25,7 +25,7 @@ Read CLAUDE.md first (footer, Gill Sans, own-answer flagging). Working examples 
      with my own handwritten-style drawings (`sk`, `row` from toolkit) or the model answer for parts not attempted.
    - Score per question in red Bradley Hand ("4 / 4"); a total and short summary on the cover page.
 6. **Build**: `python3 marking/<name>/build_marking.py` -> HTML -> Chrome headless PDF via `build.to_pdf`,
-   run `build.check`, copy to `output/<Subject>/<Topic>/<Student> - <Worksheet> - Marked.pdf`.
+   run `build.check(pdf, None)`, copy to `output/<Subject>/<Topic>/<Student> - <Worksheet> - Marked.pdf`.
    Verify: footer on every page, Gill Sans, no split boxes, no big blank gaps.
 7. Report: score, strengths, recurring mistakes, anything I answered from my own knowledge.
 
@@ -36,3 +36,4 @@ Read CLAUDE.md first (footer, Gill Sans, own-answer flagging). Working examples 
 - Count required isomers (e.g. hexane has 5) and say which are missing.
 - Mark what was asked, not what is nearly right; Cambridge mark-scheme wording for accepted points.
 - Be encouraging but exact: one `tp()` tip per question at most on method or presentation.
+- Each MCQ gets its own block (question, the student's line for it, score, marking). Never combine several MCQs into one block.

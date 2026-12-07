@@ -5,7 +5,7 @@ description: Turn worksheets / past-paper PDFs / DOCX / ZIPs into Akil Chem Tuit
 
 # worksheet-qa
 
-Read /Users/akil/Projects/Tuition Workflows/CLAUDE.md first: it holds the standing rules (footer, font, structure, drawing style, answer sourcing). Do not ask Akil to repeat them.
+Read CLAUDE.md (repo root) first: it holds the standing rules (footer, font, structure, drawing style, answer sourcing). Do not ask Akil to repeat them.
 
 ## Steps
 1. **Intake** — `python3 toolkit/intake.py <file|zip> <subject-dir> --topic "<Topic>" --key <short>`

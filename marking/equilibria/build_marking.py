@@ -190,7 +190,7 @@ html = os.path.join(HERE, "_build.html")
 pdf = os.path.join(HERE, "_build.pdf")
 open(html, "w").write(doc)
 B.to_pdf(html, pdf)
-okk, msgs, pages = B.check(pdf, False)
+okk, msgs, pages = B.check(pdf, None)
 print("pages", pages, okk)
 for m in msgs:
     print(" -", m)

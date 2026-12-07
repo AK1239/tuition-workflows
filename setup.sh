@@ -2,8 +2,8 @@
 # Installs Claude memory notes for this project on a new machine.
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-# Claude keys memory by the folder it is opened from; use the project folder's key.
-KEY="$(echo "$HOME" | sed 's#/#-#g')"
+# Claude keys memory by the folder it is opened from: every non-alphanumeric character becomes '-'.
+KEY="$(printf '%s' "$HERE" | LC_ALL=C sed 's#[^A-Za-z0-9]#-#g')"
 DEST="$HOME/.claude/projects/$KEY/memory"
 mkdir -p "$DEST"
 for f in "$HERE"/claude-memory/*.md; do
