@@ -26,8 +26,8 @@ Read CLAUDE.md (repo root) first: it holds the standing rules (footer, font, str
    add `'t_<key>'` to TOPICS in `config.py`.
 6. **Build** — `python3 toolkit/build.py <subject-dir> [--downloads]`. It renders both PDFs, checks footer on
    every page, Gill Sans embedded, no ANSWER leak in the questions-only file, missing images, near-empty
-   pages; PDFs land in `output/<SUBFOLDER from config.py>/`, e.g. output/Chemistry/Organic Chemistry/. Fix anything it reports and rebuild. Then open a few pages as images
-   (pdftoppm -r 60) and eyeball: split answer boxes, big blank gaps, clipped figures.
+   pages; PDFs land in `output/<SUBFOLDER from config.py>/`, e.g. output/Chemistry/Organic Chemistry/. Fix anything it reports and rebuild. Then open the `*_preview.png` sheet it prints (every page
+   as a thumbnail), zoom into suspect pages, and eyeball: split answer boxes, big blank gaps, clipped figures.
 7. **Report** to Akil: file names + page counts, structure, which answers came from a mark scheme vs
    from own knowledge (list the unchecked ones explicitly), duplicates skipped, watermarks inherent in
    source images. Keep it short. Do not commit anything unless asked; never add Co-Authored-By.

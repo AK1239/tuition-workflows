@@ -15,3 +15,4 @@ for f in "$HERE"/claude-memory/*.md; do
   echo "- [$(grep -m1 '^name:' "$f" | cut -d' ' -f2)]($n) — $(grep -m1 '^description:' "$f" | cut -d' ' -f2-)" >> "$DEST/MEMORY.md"
 done
 echo "Memory installed in $DEST"
+python3 "$HERE/toolkit/check_setup.py"
