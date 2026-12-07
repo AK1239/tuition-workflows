@@ -2,6 +2,7 @@
 """Marked submission - Equilibria Worksheet. Run: python3 marking/equilibria/build_marking.py"""
 import os, sys, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(HERE, "marked"), exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(HERE))
 ORG = os.path.join(ROOT, "chemistry", "organic")
 sys.path.insert(0, os.path.join(ROOT, "toolkit"))
@@ -197,5 +198,6 @@ for m in msgs:
 outdir = os.path.join(ROOT, "output", "Chemistry", "Physical Chemistry")
 os.makedirs(outdir, exist_ok=True)
 final = os.path.join(outdir, "Equilibria Worksheet - Marked.pdf")
+os.makedirs(os.path.dirname(final), exist_ok=True)
 shutil.copy(pdf, final)
 print(final)

@@ -169,5 +169,6 @@ for m in msgs:
 outdir = os.path.join(ROOT, "output", "Physics", "Kinematics")
 os.makedirs(outdir, exist_ok=True)
 final = os.path.join(outdir, "Kinematics Worksheet - Marked.pdf")
+os.makedirs(os.path.dirname(final), exist_ok=True)
 shutil.copy(pdf, final)
 print(final)

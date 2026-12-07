@@ -75,5 +75,6 @@ for m in msgs:
 outdir = os.path.join(ROOT, "output", "Chemistry", "Physical Chemistry")
 os.makedirs(outdir, exist_ok=True)
 final = os.path.join(outdir, "Equilibria Worksheet - Marked.pdf")
+os.makedirs(os.path.dirname(final), exist_ok=True)
 shutil.copy(pdf, final)
 print(final)

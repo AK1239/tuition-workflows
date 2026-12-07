@@ -2,6 +2,7 @@
 """Marked submission - Kinematics Worksheet 2. Run: python3 marking/physics-kin-ws2/build_marking.py"""
 import os, sys, shutil, random, re
 HERE = os.path.dirname(os.path.abspath(__file__))
+os.makedirs(os.path.join(HERE, "marked"), exist_ok=True)
 ROOT = os.path.dirname(os.path.dirname(HERE))
 ORG = os.path.join(ROOT, "chemistry", "organic")
 sys.path.insert(0, os.path.join(ROOT, "toolkit"))
@@ -279,5 +280,6 @@ print("pages", pages, okk, msgs)
 outdir = os.path.join(ROOT, "output", "Physics", "Kinematics")
 os.makedirs(outdir, exist_ok=True)
 final = os.path.join(outdir, "Kinematics Worksheet 2 - Marked.pdf")
+os.makedirs(os.path.dirname(final), exist_ok=True)
 shutil.copy(pdf, final)
 print(final)
