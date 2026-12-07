@@ -8,7 +8,7 @@ questions-only and questions+answers documents, prints them to PDF with
 headless Chrome, runs the quality checks and copies the PDFs to output/.
 Add --downloads to also copy them to ~/Downloads.
 """
-import importlib, os, re, shutil, subprocess, sys
+import importlib, os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -71,6 +71,26 @@ def check(pdf, with_answers):
     return ok, msgs, pages
 
 
+def preview(pdf, out):
+    """one image with every page as a numbered thumbnail, to spot blank gaps and clipped figures."""
+    from PIL import Image, ImageDraw
+    with tempfile.TemporaryDirectory() as d:
+        sh(["pdftoppm", "-r", "30", "-png", pdf, os.path.join(d, "p")])
+        pages = [Image.open(os.path.join(d, f)).convert("RGB") for f in sorted(os.listdir(d))]
+    w, h = max(p.width for p in pages), max(p.height for p in pages)
+    cols, pad = 8, 14
+    rows = (len(pages) + cols - 1) // cols
+    sheet = Image.new("RGB", (cols * (w + pad) + pad, rows * (h + pad) + pad), (110, 110, 110))
+    draw = ImageDraw.Draw(sheet)
+    for i, page in enumerate(pages):
+        x, y = pad + (i % cols) * (w + pad), pad + (i // cols) * (h + pad)
+        sheet.paste(page, (x, y))
+        draw.rectangle([x, y, x + 26, y + 14], fill=(200, 28, 28))
+        draw.text((x + 4, y + 1), str(i + 1), fill=(255, 255, 255))
+    sheet.save(out)
+    return os.path.abspath(out)
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
@@ -92,6 +112,7 @@ def main():
         print(f"\n{'OK ' if ok else 'FAIL'} {cfg.FILENAME}: {pages} pages")
         for m in msgs:
             print("   -", m)
+        print("   - preview:", preview("_build.pdf", "_preview.png"))
         if ok:
             final = os.path.join(outdir, f"{cfg.FILENAME}.pdf")
             shutil.copy("_build.pdf", final)
@@ -116,6 +137,7 @@ def main():
         print(f"\n{'OK ' if ok else 'FAIL'} {suffix}: {pages} pages")
         for m in msgs:
             print("   -", m)
+        print("   - preview:", preview(pdf, pdf[:-4] + "_preview.png"))
         if ok:
             final = os.path.join(outdir, f"{cfg.FILENAME} - {suffix}.pdf")
             shutil.copy(pdf, final)

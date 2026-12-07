@@ -1,97 +1,12 @@
 #!/usr/bin/env python3
 """Marked submission - Alkenes Worksheet. Run: python3 marking/alkenes/build_marking.py"""
-import os, sys, shutil
-HERE = os.path.dirname(os.path.abspath(__file__))
-os.makedirs(os.path.join(HERE, "marked"), exist_ok=True)
-ROOT = os.path.dirname(os.path.dirname(HERE))
-ORG = os.path.join(ROOT, "chemistry", "organic")
-sys.path.insert(0, os.path.join(ROOT, "toolkit"))
-os.chdir(ORG)
-from common import *                      # noqa  (sk, cis_hept2ene)
-from render import CSS, FOOTER            # noqa
-import build as B                         # noqa
-from PIL import Image, ImageDraw, ImageFont, ImageChops
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "toolkit"))
+from marking import *                      # noqa
 
-RED = (200, 28, 28)
-FONT = "/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf"
-M = lambda f: "file://" + f
-
-
-def annotate(photo, box, marks, name, S=1.0):
-    """box and marks in pixel coordinates of the photo."""
-    im = Image.open(os.path.join(HERE, "photos", photo)).convert("RGB").crop(box)
-    im = im.resize((int(im.width * S), int(im.height * S)), Image.LANCZOS)
-    d = ImageDraw.Draw(im)
-    P = lambda x, y: ((x - box[0]) * S, (y - box[1]) * S)
-    for m in marks:
-        kind, x, y = m[0], m[1], m[2]
-        px, py = P(x, y)
-        if kind == "tick":
-            s = (m[3] if len(m) > 3 else 34) * S
-            d.line([(px, py), (px + .38 * s, py + .55 * s), (px + 1.15 * s, py - .7 * s)], fill=RED, width=int(5 * S + 1), joint="curve")
-        elif kind == "cross":
-            s = (m[3] if len(m) > 3 else 30) * S
-            d.line([(px, py), (px + s, py + s)], fill=RED, width=int(5 * S + 1))
-            d.line([(px + s, py), (px, py + s)], fill=RED, width=int(5 * S + 1))
-        elif kind == "text":
-            fo = ImageFont.truetype(FONT, int((m[4] if len(m) > 4 else 24) * S))
-            d.text((px, py), m[3], fill=RED, font=fo)
-    out = os.path.join(HERE, "marked", name + ".png")
-    im.save(out)
-    return out
-
-
-def qcrop(page, name, y0=0, y1=1000):
-    im = Image.open(os.path.join(HERE, "w-%d.png" % page)).convert("RGB")
-    W, H = im.size
-    im = im.crop((0, int(y0 / 1100 * H), W, int(y1 / 1100 * H)))
-    bg = Image.new("RGB", im.size, (255, 255, 255))
-    bb = ImageChops.difference(im, bg).convert("L").point(lambda p: 255 if p > 40 else 0).getbbox()
-    im = im.crop((max(bb[0] - 8, 0), max(bb[1] - 8, 0), min(bb[2] + 8, im.width), min(bb[3] + 8, im.height)))
-    g = im.convert("L").point(lambda p: 0 if p > 235 else 255)
-    px = g.load()
-    blank = [all(px[x, y] == 0 for x in range(0, im.width, 2)) for y in range(im.height)]
-    rows, y = [], 0
-    while y < im.height:
-        j = y
-        if blank[y]:
-            while j < im.height and blank[j]:
-                j += 1
-            rows.append((y, min(j, y + 14) if j - y > 28 else j))
-        else:
-            while j < im.height and not blank[j]:
-                j += 1
-            rows.append((y, j))
-        y = j
-    new = Image.new("RGB", (im.width, sum(b - a for a, b in rows)), (255, 255, 255))
-    yy = 0
-    for a, b in rows:
-        new.paste(im.crop((0, a, im.width, b)), (0, yy)); yy += b - a
-    out = os.path.join(HERE, name + ".png")
-    new.save(out)
-    return out
-
-
-def qimg(path, w="100%"):
-    return f"<img class='qi' style='max-width:{w}' src='{M(path)}'>"
-
-
-def stu(img, w="100%", label="YOUR ANSWER — marked"):
-    return f"<div class='stu'><div class='lab'>{label}</div><img src='{M(img)}' style='width:{w}'></div>"
-
-
-def qh(label, src, score):
-    return f"<div class='qh'><span class='qn'>{label}</span><span class='src'>{src}</span><span class='score'>{score}</span></div>"
-
-
-def mk(*items):
-    return "<div class='mk'><div class='lab'>MARKING</div>" + "".join(items) + "</div>"
-
-
-ok = lambda t: f"<div class='ok'><span>✓</span> {t}</div>"
-no = lambda t: f"<div class='no'><span>✗</span> {t}</div>"
-tp = lambda t: f"<div class='tp'><span>➜</span> {t}</div>"
-row = lambda *a: "<div class='molrow'>" + "".join(a) + "</div>"
+job = Job(__file__)
+annotate = lambda photo, box, marks, name, scale: job.annotate(photo, box, marks, name, scale, unit=1)
+tp = tip
 
 # ---------- annotated student photos ----------
 a_mcq = annotate("p1.jpg", (110, 300, 960, 980), [
@@ -128,7 +43,7 @@ a_11 = annotate("p4.jpg", (100, 490, 960, 830), [
 a_12 = annotate("p4.jpg", (100, 830, 960, 1070), [
     ("tick", 600, 855), ("tick", 290, 905), ("tick", 270, 955)], "q12", 0.95)
 
-Q = lambda *a, **k: qcrop(*a, **k)
+Q = lambda page, name, top, bottom: job.crop_page("w-%d.png" % page, name, top, bottom)
 qs = {
  "m1": Q(1, "q_m1", 190, 590), "m2": Q(2, "q_m2", 110, 600), "m3": Q(2, "q_m3", 625, 820),
  "m4": Q(3, "q_m4", 110, 355), "m5": Q(3, "q_m5", 390, 560), "m6": Q(3, "q_m6", 595, 830),
@@ -221,34 +136,12 @@ rows = [("MCQ 1–10", "Seven correct; Q5, Q6 and Q10 not answered (0)", "7 / 10
         ("Q3", "2-methylpropene + HBr; ethene + Br₂", "9 / 10"), ("Q4", "Compound J + hot MnO₄⁻", "2 / 2"),
         ("Q5", "C and D + HBr", "4 / 6"), ("Q6", "Hydration of propene: type, catalyst, conditions", "3 / 3"),
         ("Q7", "HI + propene", "4 / 5"), ("Q8", "But-1-ene + steam: intermediates", "4 / 4"), ("Q9", "2-methylbut-1-ene + MnO₄⁻", "3 / 3")]
-summary = ("<div class='cover'><h1>Marked Submission</h1><div class='kind'>Alkenes Worksheet</div>"
-           "<div class='big'>46 / 52 &nbsp; <span>(88%)</span></div>"
-           "<table class='toc'>" + "".join(f"<tr><td class='n'>{a}</td><td>{b_}</td><td class='c'>{c}</td></tr>" for a, b_, c in rows) + "</table>"
-           "<div class='sumtxt'><p><b>Strong:</b> every MCQ she answered is correct; accurate mechanisms (curly arrows, dipoles, lone pairs, carbocations); Markovnikov and oxidative cleavage understood.</p>"
-           "<p><b>To work on:</b> (1) <b>write the answer letter</b> in every MCQ (Q5, Q6 and Q10 had none and score 0); "
-           "(2) when asked to <b>explain</b> why a carbocation is more stable, always give the reason: the <b>positive inductive effect (+I) of more alkyl groups</b> (Q2(iii), Q7(i)); "
-           "(3) explain why C and D give different products in terms of <b>tertiary vs secondary vs primary</b> carbocations (Q5(iii)); "
-           "(4) put <b>δ+ / δ–</b> on Br–Br in the bromine mechanism; say <b>steam</b> for hydration conditions.</p>"
-           "<p><b>Not answered:</b> MCQ 5, 6 and 10 are marked wrong (0); the correct answers (B, C, D) are in the document. "
-           "The propene hydration question appears twice (Question 1 and Q6(d)); it is counted once.</p>"
-           "<p style='font-size:9.5pt;color:#555'>Answers checked against the Cambridge mark schemes: MCQ 9701/11/MJ/24, 12/ON/23, 12/MJ/23, 12/MJ/22, 11/MJ/21, 11/ON/20, 12/MJ/20, 11/ON/19; "
-           "structured 9701/21/MJ/21, 22/MJ/25, 21/ON/23, 22/ON/21, 21/MJ/20. "
-           "</p></div></div>")
-EXTRA = open(os.path.join(ROOT, "marking", "organic-ws1b", "build_marking.py")).read().split('EXTRA = """')[1].split('"""')[0]
-EXTRA += ".toc td.c{white-space:nowrap;width:22mm}.qi{max-height:92mm;width:auto;max-width:100%;display:block;margin:1mm auto}.qh{break-after:avoid}.sumtxt{font-size:8.4pt;margin-top:1mm}.toc td{padding-top:.6mm;padding-bottom:.6mm}.cover h1{margin-top:0}.cover .big{margin:2mm 0}.sumtxt p{margin:1.6mm 0}.mq .qi{max-height:50mm}.sec{margin:4mm 0 2mm}"
-doc = ("<!DOCTYPE html><html><head><meta charset='utf-8'><style>" + CSS + EXTRA + "</style></head><body>" + summary
-       + "<div class='topic'><h2>Alkenes Worksheet — marked</h2><div class='sub'>Question, your answer (ticked), marking comments, and the correction where needed</div>"
-       + "".join(blocks) + "</div></body></html>")
-html = os.path.join(HERE, "_build.html")
-pdf = os.path.join(HERE, "_build.pdf")
-open(html, "w").write(doc)
-B.to_pdf(html, pdf)
-okk, msgs, pages = B.check(pdf, None)
-print("pages", pages, okk)
-for m in msgs:
-    print(" -", m)
-os.makedirs(os.path.join(ROOT, "output", "Chemistry", "Organic Chemistry"), exist_ok=True)
-final = os.path.join(ROOT, "output", "Chemistry", "Organic Chemistry", "Alkenes Worksheet - Marked.pdf")
-os.makedirs(os.path.dirname(final), exist_ok=True)
-shutil.copy(pdf, final)
-print(final)
+page1 = cover("Alkenes Worksheet", rows, [
+    "<b>Strong:</b> every MCQ she answered is correct; accurate mechanisms (curly arrows, dipoles, lone pairs, carbocations); Markovnikov and oxidative cleavage understood.",
+    "<b>To work on:</b> (1) <b>write the answer letter</b> in every MCQ (Q5, Q6 and Q10 had none and score 0); (2) when asked to <b>explain</b> why a carbocation is more stable, always give the reason: the <b>positive inductive effect (+I) of more alkyl groups</b> (Q2(iii), Q7(i)); (3) explain why C and D give different products in terms of <b>tertiary vs secondary vs primary</b> carbocations (Q5(iii)); (4) put <b>δ+ / δ–</b> on Br–Br in the bromine mechanism; say <b>steam</b> for hydration conditions.",
+    "<b>Not answered:</b> MCQ 5, 6 and 10 are marked wrong (0); the correct answers (B, C, D) are in the document. The propene hydration question appears twice (Question 1 and Q6(d)); it is counted once.",
+    "<span style='font-size:9.5pt;color:#555'>Answers checked against the Cambridge mark schemes: MCQ 9701/11/MJ/24, 12/ON/23, 12/MJ/23, 12/MJ/22, 11/MJ/21, 11/ON/20, 12/MJ/20, 11/ON/19; structured 9701/21/MJ/21, 22/MJ/25, 21/ON/23, 22/ON/21, 21/MJ/20.</span>",
+])
+job.finish(page1, blocks, "Alkenes Worksheet", "Chemistry/Organic Chemistry/Alkenes Worksheet - Marked.pdf",
+           extra_css=".sumtxt{font-size:8.4pt;margin-top:1mm}.sumtxt p{margin:1.6mm 0}.toc td{padding-top:.6mm;padding-bottom:.6mm}"
+                     ".cover h1{margin-top:0}.cover .big{margin:2mm 0}.sec{margin:4mm 0 2mm}")

@@ -14,7 +14,8 @@ Everything Claude needs to repeat this on a new PC is in this repo.
 ## What is where
 - `CLAUDE.md` — standing rules (footer, font, structure, answer sourcing, drawings, checks).
 - `.claude/skills/` — step-by-step procedures + gotchas.
-- `toolkit/` — ink.py (handwritten drawings), mech.py (mechanisms), graphs.py, intake.py, build.py, render.py.
+- `toolkit/` — ink.py (handwritten drawings), mech.py (mechanisms), graphs.py, intake.py, build.py, render.py,
+  marking.py (shared marking code), check_setup.py (is this PC ready? `setup.sh` runs it).
 - `chemistry/`, `physics/` — topic files, source images and notes (NOTES.md = decided answers, own-answer lists).
 - `marking/` — marking scripts and student photos per worksheet (private: student work).
 - `output/` — finished PDFs (local only, not in git; rebuild with `toolkit/build.py`).

@@ -5,29 +5,26 @@ description: Mark a student's handwritten worksheet (photos/scans) for Akil Chem
 
 # worksheet-marking
 
-Read CLAUDE.md first (footer, Gill Sans, own-answer flagging). Working examples to copy from:
-`marking/organic-ws1/build_marking.py` (best template: annotate + qblock + summary cover),
-`marking/equilibria/build_marking.py` and `marking/physics-kin/build_marking.py`.
+Read CLAUDE.md first (footer, Gill Sans, own-answer flagging).
+All shared code is in `toolkit/marking.py` (its docstring shows a complete job). Never copy helpers into a job
+script: fix or extend the module. Working example: `marking/alkenes/build_marking.py`.
+(Other jobs under marking/ predate the module: read them for marking style only, do not copy their code.)
 
 ## Procedure
-1. **Set up** `marking/<name>/` with `photos/` (student photos, p1.jpg ...), `marked/` (output crops).
-   Copy the closest existing `build_marking.py`.
+1. **Set up** `marking/<name>/build_marking.py` and `photos/` (student photos, p1.jpg ...). `job = Job(__file__)`.
 2. **Know the right answers first**: official mark scheme if supplied, else find the real CAIE paper/MS
    online, else own knowledge. Work every MCQ out yourself. Flag own-knowledge answers to Akil.
 3. **Read the student's photos** (look at each image, zoom crops). Decide per part: correct / wrong / missing.
-4. **Annotate the photo** with `annotate(photo, box, marks, name)` — PIL on a crop of the photo:
-   `("tick",x,y[,size])`, `("cross",x,y[,size])`, `("text",x,y,"words",size)`, `("ring",x,y,r)`.
-   Colour red (200,28,28), font Bradley Hand Bold, coordinates in photo pixels. Open the result and adjust
-   until ticks sit beside the right line and nothing covers the student's writing.
-5. **Question block** with `qblock(label, source, score, question_html, annotated_img, comments, fix)`:
-   - question (original image cropped, `im(...)`) -> "YOUR ANSWER — marked" photo -> MARKING list
-     (`ok()` green tick lines, `no()` red cross lines, `tp()` tip lines) -> optional `fix` CORRECTION box
-     with my own handwritten-style drawings (`sk`, `row` from toolkit) or the model answer for parts not attempted.
-   - Score per question in red Bradley Hand ("4 / 4"); a total and short summary on the cover page.
-6. **Build**: `python3 marking/<name>/build_marking.py` -> HTML -> Chrome headless PDF via `build.to_pdf`,
-   run `build.check(pdf, None)`, copy to `output/<Subject>/<Topic>/<Student> - <Worksheet> - Marked.pdf`.
-   Verify: footer on every page, Gill Sans, no split boxes, no big blank gaps.
-7. Report: score, strengths, recurring mistakes, anything I answered from my own knowledge.
+4. **Annotate** with `job.annotate(photo, box, marks, name)` (coordinates in photo pixels; sizes follow the photo
+   width; `flat=True` evens out phone shadows). Open the result and adjust until ticks sit beside the right line
+   and nothing covers the student's writing.
+5. **Question images**: `job.crop_page(...)` or `job.crop_pdf(...)`.
+6. **Blocks**: `block(label, source, score, qimg(...), stu(img), [ok(..), no(..), tip(..)], correction=fix(..))`;
+   `sk`/`row` drawings for corrections and model answers.
+7. **Build**: `cover(title, rows, paragraphs)` (adds up the total), then `job.finish(cover_html, blocks, title,
+   "<Subject>/<Topic>/<Student> - <Worksheet> - Marked.pdf")`. It checks footer and font, makes
+   `_preview.png` and copies the PDF to output/. **Open `_preview.png`** to catch split boxes, blank gaps, clipping.
+8. Report: score, strengths, recurring mistakes, anything I answered from my own knowledge.
 
 ## Marking rules learnt (Akil's corrections)
 - "Structural formula" = condensed line form (CH3CH=CHCH2CH3). A fully drawn bonds-and-H diagram is a
