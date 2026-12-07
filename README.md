@@ -17,7 +17,7 @@ Everything Claude needs to repeat this on a new PC is in this repo.
 - `toolkit/` — ink.py (handwritten drawings), mech.py (mechanisms), graphs.py, intake.py, build.py, render.py.
 - `chemistry/`, `physics/` — topic files, source images and notes (NOTES.md = decided answers, own-answer lists).
 - `marking/` — marking scripts and student photos per worksheet (private: student work).
-- `output/` — finished PDFs.
+- `output/` — finished PDFs (local only, not in git; rebuild with `toolkit/build.py`).
 - `claude-memory/` — copy of Claude's memory notes on this workflow.
 
 Keep this repository **private**: it contains students' work.

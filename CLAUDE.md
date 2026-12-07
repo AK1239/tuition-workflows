@@ -14,6 +14,7 @@ Owner: Akil (Tanzania). Turns worksheets/past-paper PDFs into clean study docume
 - After building: verify footer count = page count, fonts, no answer text in questions-only file, no split answer boxes / blank gaps.
 - Always flag answers that are my own (no mark scheme) so Akil can review them.
 - Never add Co-Authored-By lines to commits.
+- Never commit output documents (output/, build files, annotated marking images): push the process only, to save storage.
 - "Structural formula" = condensed line form (CH3CH=CHCH2CH3); a drawn bonds-and-H diagram is a *displayed* formula and does not earn a structural-formula mark.
 - Marking a student's handwritten work: use .claude/skills/worksheet-marking/SKILL.md (marking/ has worked examples).
 - Fonts (Gill Sans, Bradley Hand) are macOS system fonts; PDFs are rendered with Chrome headless. See README.md to set up a new PC.

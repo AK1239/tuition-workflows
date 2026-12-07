@@ -8,3 +8,6 @@ _build.html
 _build.pdf
 _Questions.html
 _Questions_and_Answers.html
+# documents stay on the PC, never in git (storage)
+output/
+marking/*/marked/
