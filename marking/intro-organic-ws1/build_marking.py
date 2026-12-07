@@ -17,6 +17,9 @@ S2 = 1.2
 M = lambda f: "file://" + f.replace(" ", "%20")
 QPDF = os.path.join(ROOT, "output", "Chemistry", "Introduction to Organic",
                     "Introduction to Organic - Worksheet 1 - Questions.pdf")
+if not os.path.exists(QPDF):             # output/ is not in git: build it on a new PC
+    subprocess.run([sys.executable, os.path.join(ROOT, "toolkit", "build.py"),
+                    os.path.join(ROOT, "chemistry", "intro_organic")], check=True)
 QDIR = os.path.join(HERE, "q")
 os.makedirs(QDIR, exist_ok=True)
 os.makedirs(os.path.join(HERE, "marked"), exist_ok=True)
