@@ -11,5 +11,5 @@ _Questions_and_Answers.html
 # documents stay on the PC, never in git (storage)
 output/
 marking/*/marked/
-marking/intro-organic-ws1/q/
+marking/*/q/
 _preview.png
