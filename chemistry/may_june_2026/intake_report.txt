@@ -1,0 +1,3 @@
+
+=== DOCX 2026_May_June_Part01.docx -> dx/2026_May_June_Part01  (8 media files, in-document image order ['rId4', 'rId5', 'rId6', 'rId7', 'rId8', 'rId9', 'rId10', 'rId11'])
+  text: (none — images only)

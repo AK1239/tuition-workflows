@@ -21,6 +21,12 @@ h3.sec{font-size:14pt;margin:6mm 0 3mm;border-bottom:2px solid #1b2a6b;padding-b
 .qn{font-weight:bold;font-size:12.5pt}
 .src{font-size:9.5pt;color:#555}
 .qb{break-inside:avoid}
+.ppi{break-before:page}
+.ppi.first{break-before:auto}
+.ppi .ans{break-inside:auto}
+.ppi .scene,.ppi .molrow,.ppi table{break-inside:avoid}
+.ppi .scene svg{max-width:92%}
+.ppi .ans{padding-top:1.5mm}
 .qb{margin:0 0 2mm 0}
 .qb p{margin:1mm 0}
 img.qi{display:block;max-width:100%;margin:0 auto 1.5mm;break-inside:avoid}
@@ -81,16 +87,26 @@ def render(mods, title, with_answers, blurb="Complete question bank, organised b
     out.append("</table></div>")
     for i, m in enumerate(mods, 1):
         out.append(f"<div class='topic'><h2>{i}. {m.TITLE}</h2><div class='sub'>{m.SUB}</div>")
+        first_item = True
         for kind_, head in (("mcq", "Section A — Multiple choice questions"), ("struct", "Section B — Structured questions")):
             its = [x for x in m.ITEMS if x['kind'] == kind_]
             if not its:
                 continue
-            out.append(f"<h3 class='sec'>{head}</h3>")
+            ppi = with_answers and getattr(m, 'PAGE_PER_ITEM', False)
+            if not ppi:
+                out.append(f"<h3 class='sec'>{head}</h3>")
             for n, x in enumerate(its, 1):
-                lab = x['label'] if kind_ == 'mcq' else f"Question {n}"
+                lab = x['label'] if kind_ == 'mcq' else (x['label'][1:] if x['label'].startswith('!') else f"Question {n}")
                 if kind_ == 'mcq':
                     lab = f"MCQ {x['label']}"
-                out.append(f"<div class='it'><div class='qh'><span class='qn'>{lab}</span><span class='src'>{x['src']}</span></div><div class='qb'>{x['q']}</div>")
+                pre = ""
+                cls = "it"
+                if ppi:
+                    cls = "it ppi" + (" first" if first_item else "")
+                    first_item = False
+                    if n == 1:
+                        pre = f"<h3 class='sec'>{head}</h3>"
+                out.append(f"<div class='{cls}'>{pre}<div class='qh'><span class='qn'>{lab}</span><span class='src'>{x['src']}</span></div><div class='qb'>{x['q']}</div>")
                 if with_answers:
                     out.append(x['a'])
                 out.append("</div>")
