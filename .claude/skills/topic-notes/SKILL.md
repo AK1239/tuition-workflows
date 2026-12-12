@@ -25,6 +25,9 @@ A heavy section gets two question sets (`sets=["c", "d"]` with `SET_TITLES`).
 Past papers with mark schemes are already on this PC: `~/Projects/Tuition/<Subject>/<AS|A2> Level/Past Papers/<year>/`
 (9702 and 9701, 2023 onwards). No downloading needed. Look online only if the topic is thin there.
 
+`PAPERS` may list several folders separated by commas, with PDFs in year subfolders or loose (newest papers often sit
+in `~/Downloads`). Set `SUBJECT=9701` in front of the commands when a folder holds other subjects.
+
     python3 toolkit/pastpapers.py find  "<papers>" "moment|couple|torque|pivot"   # use several words per section
     python3 toolkit/pastpapers.py sheet "<papers>" <scratchpad>/s.png s24_22:8:9 w23_21:4:5
     python3 toolkit/pastpapers.py ms    "<papers>" s24_22 4

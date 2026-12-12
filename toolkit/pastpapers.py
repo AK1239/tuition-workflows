@@ -15,9 +15,23 @@ DPI, X0, X1 = 170, 44, 556            # render resolution; content width in pt (
 _cache = {}
 
 
+SUBJECT = "*"                         # set to e.g. "9701" when a folder holds several subjects
+
+
+def folders(papers):
+    """papers = one folder, a list, or "a,b": each may hold year subfolders or the PDFs themselves."""
+    if isinstance(papers, str):
+        papers = papers.split(",")
+    return [os.path.expanduser(p) for p in papers]
+
+
 def path(papers, code, kind="qp"):
-    found = glob.glob(f"{os.path.expanduser(papers)}/20{code[1:3]}/*_{code[:3]}_{kind}_{code[4:]}.pdf")
-    return found[0] if found else None
+    name = f"{SUBJECT}_{code[:3]}_{kind}_{code[4:]}.pdf"
+    for f in folders(papers):
+        found = glob.glob(f"{f}/20{code[1:3]}/{name}") + glob.glob(f"{f}/{name}")
+        if found:
+            return found[0]
+    return None
 
 
 def text(pdf):
@@ -83,11 +97,13 @@ def _tidy(im, maxgap):
 def _cut(pdf, page, top, bot, out, maxgap):
     k = DPI / 72
     im = render(pdf, page, DPI).convert("L")
-    _tidy(im.crop((int(X0 * k), int(top * k), int(X1 * k), int(bot * k))), maxgap).save(out, optimize=True)
+    im = im.crop((int(X0 * k), int(top * k), int(X1 * k), int(bot * k)))
+    im = im.point(lambda v: 255 if v >= 236 else v)          # faint download-site watermarks
+    _tidy(im, maxgap).save(out, optimize=True)
 
 
 def _footer_top(L):
-    ys = [l[1] for l in L if "UCLES" in l[4] or "Turn over" in l[4]]
+    ys = [l[1] for l in L if "UCLES" in l[4] or "© Cambridge" in l[4] or "Turn over" in l[4]]
     return min(ys) - 4 if ys else 790
 
 
@@ -156,29 +172,29 @@ def mark_scheme(papers, code, q):
 # ---------------------------------------------------------------- search
 def find(papers, regex):
     pat = re.compile(regex, re.I)
-    for pdf in sorted(glob.glob(f"{os.path.expanduser(papers)}/*/*_qp_*.pdf")):
+    pdfs = [p for f in folders(papers) for p in glob.glob(f"{f}/*/{SUBJECT}_*_qp_*.pdf") + glob.glob(f"{f}/{SUBJECT}_*_qp_*.pdf")]
+    for pdf in sorted({os.path.basename(p): p for p in pdfs}.values(), key=os.path.basename):
         code = "_".join(os.path.basename(pdf)[:-4].split("_")[1::2])
-        pages = text(pdf).split("\f")
         if code[4] == "1":                                   # multiple choice: report question numbers
-            qs, n = [], 1
-            for pno, pg in enumerate(pages, 1):
-                for line in pg.split("\n"):
-                    m = re.match(r"^ {0,6}(\d{1,2}) +[A-Z]", line)
-                    if m and int(m.group(1)) == n:
-                        qs.append([n, line])
+            qs, n = [], 1                                    # a number in the left margin starts a question
+            for page in lines(pdf)[1:]:
+                for x0, _, _, _, t in sorted(page, key=lambda l: (round(l[1] / 3), l[0])):
+                    if x0 < 75 and re.match(rf"{n}( |$)", t):
+                        qs.append([n, t])
                         n += 1
                     elif qs:
-                        qs[-1][1] += "\n" + line
+                        qs[-1][1] += " " + t
             for q, t in qs:
                 if pat.search(t):
                     print(f"{code}:{q:<3} {' '.join(t.split())[:110]}")
         else:                                                # structured: report pages
-            for pno, pg in enumerate(pages, 1):
+            for pno, pg in enumerate(text(pdf).split("\f"), 1):
                 if pno > 2 and pat.search(pg):
                     print(f"{code} page {pno:<3} {' '.join(pg.split())[:110]}")
 
 
 if __name__ == "__main__":
+    SUBJECT = os.environ.get("SUBJECT", "*")
     a = sys.argv[1:]
     if len(a) >= 3 and a[0] == "find":
         find(a[1], a[2])

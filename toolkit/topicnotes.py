@@ -216,6 +216,7 @@ def build(folder, argv):
     sys.path.insert(0, os.getcwd())
     T = importlib.import_module("topic")
     Q = importlib.import_module("questions")
+    P.SUBJECT = T.SUBJECT
     wrong, unchecked, n_mcq = verify_keys(T, Q)
     if wrong:
         sys.exit("FAIL multiple-choice keys:\n  " + "\n  ".join(wrong))

@@ -34,6 +34,7 @@ Owner: Akil (Tanzania). Turns worksheets/past-paper PDFs into clean study docume
 - Restyle an existing finished Q&A HTML: put it in physics/<name>/doc.html with a config.py containing HTML = "doc.html"; build.py applies the house theme + footer.
 - Kinematics and Physical Quantities are done (physics/ folder, restyled).
 - Topic 4 notes + past-paper questions (Forces, Density and Pressure) is done: physics/forces_density_pressure/ (the worked example for topic-notes).
+- Alcohols (9701 16.1) notes + past-paper questions is done: chemistry/alcohols_notes/.
 - Physical Chemistry (Ideal Gases, Bonding, Equilibria, Rate of Reactions) is done: chemistry/physical/ (own-answer list in its NOTES.md).
 
 ## To do next
