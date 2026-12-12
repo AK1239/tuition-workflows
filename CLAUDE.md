@@ -28,10 +28,12 @@ Owner: Akil (Tanzania). Turns worksheets/past-paper PDFs into clean study docume
 - Intake: `python3 toolkit/intake.py <file|zip> <subject-dir> --topic "<Topic>" --key <short>`
 - Build (both PDFs + checks -> output/): `python3 toolkit/build.py chemistry/organic [--downloads]`
 - Procedure lives in the skill: .claude/skills/worksheet-qa/SKILL.md (use it for any new worksheet).
+- Topic notes with past-paper questions after each section: use .claude/skills/topic-notes/SKILL.md (`python3 toolkit/topicnotes.py new <dir>`, then `python3 toolkit/topicnotes.py <dir>`).
 - A new subject = new dir with config.py (TITLE, BLURB, FILENAME, TOPICS) + t_*.py topic files.
 
 - Restyle an existing finished Q&A HTML: put it in physics/<name>/doc.html with a config.py containing HTML = "doc.html"; build.py applies the house theme + footer.
 - Kinematics and Physical Quantities are done (physics/ folder, restyled).
+- Topic 4 notes + past-paper questions (Forces, Density and Pressure) is done: physics/forces_density_pressure/ (the worked example for topic-notes).
 - Physical Chemistry (Ideal Gases, Bonding, Equilibria, Rate of Reactions) is done: chemistry/physical/ (own-answer list in its NOTES.md).
 
 ## To do next
