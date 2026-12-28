@@ -82,7 +82,7 @@ def render(mods, title, with_answers, blurb="Complete question bank, organised b
     for i, m in enumerate(mods, 1):
         nm = sum(1 for x in m.ITEMS if x['kind'] == 'mcq')
         ns = sum(1 for x in m.ITEMS if x['kind'] == 'struct')
-        cnt = " · ".join(p for p in [f"{nm} MCQ set{'s' if nm != 1 else ''}" if nm else "", f"{ns} structured" if ns else ""] if p)
+        cnt = " · ".join(p for p in [f"{nm} {getattr(m, 'MCQ_UNIT', 'MCQ set')}{'s' if nm != 1 else ''}" if nm else "", f"{ns} structured" if ns else ""] if p)
         out.append(f"<tr><td class='n'>{i}</td><td>{m.TITLE}</td><td class='c'>{cnt}</td></tr>")
     out.append("</table></div>")
     for i, m in enumerate(mods, 1):

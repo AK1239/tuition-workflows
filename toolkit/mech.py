@@ -16,17 +16,20 @@ def elec_add(key, alk, recv, partner, cat, cation, product, nuc_side="u", X="Br"
     xr, yr = a1[recv][0], a1[recv][1]
     xp, yp = a1[partner][0], a1[partner][1]
     hx, hy = xr - 2, max(a[1] for a in a1) + 66
-    bx, by = hx + 46, hy
+    wide = 8 * (len(Y) - 1)          # room for a two-letter atom (Br-Br)
+    clear = 6 * (len(X) - 1)
+    bx, by = hx + 46 + wide + clear, hy
     s.text(hx, hy + 6, Y, 20)
-    s.line((hx + 11, hy), (bx - 12, by))
+    bond = (hx + 11 + wide, bx - 12 - clear)
+    s.line((bond[0], hy), (bond[1], by))
     s.text(bx, by + 6, X, 20)
-    s.text(hx - 2, hy - 20, "d+", 15)
+    s.text(hx - 19, hy - 14, "d+", 15)
     s.text(bx + 2, by - 20, "d-", 15)
     # arrow 1: C=C bond mid -> H
     mx, my = (xr + xp) / 2, (yr + yp) / 2 - 2
     s.curly((mx, my), (hx + 2, hy - 12), bend=-26 if xp > xr else 26)
     # arrow 2: H-X bond -> X
-    s.curly(((hx + bx) / 2 + 4, hy + 4), (bx + 2, by + 14), bend=-14)
+    s.curly((sum(bond) / 2, hy + 1), (bx - 2, by + 12), bend=17)
     # reaction arrow
     x_end1 = max(a1[i][0] for i in range(len(a1))) + 10
     x_end1 = max(x_end1, bx + 20)
@@ -63,28 +66,27 @@ def nuc_add(key, ald, cidx, inter, prod, R_label=""):
     a1 = s.mol(ald[0], ald[1], 0, 0)
     cx, cy = a1[cidx][0], a1[cidx][1]
     ox, oy = cx, cy - L
-    s.text(ox + 20, oy + 2, "d-", 15)
-    s.text(cx + 26, cy - 10, "d+", 15)
-    # CN- below
+    s.text(ox + 38, oy - 6, "d-", 15)
+    s.text(cx + 28, cy + 4, "d+", 15)
+    # CN- below: one lone pair, on the carbon
     ny = cy + 80
-    s.text(cx + 4, ny + 6, ":C≡N", 20, sub=False)
-    s.text(cx + 40, ny - 4, "−", 18)
-    s.dots(cx - 12, ny - 6, 2, horizontal=False)
-    # curlies
-    s.curly((cx - 14, ny - 14), (cx - 2, cy + 8), bend=-20)
-    s.curly((cx + 5, (cy + oy) / 2), (ox + 6, oy + 12), bend=24) if False else s.curly((cx + 6, cy - L * .55), (ox + 8, oy + 14), bend=20)
+    s.text(cx + 8, ny + 6, "C≡N", 20, sub=False)
+    s.text(cx + 40, ny - 10, "−", 18)
+    s.dots(cx - 6, ny - 14, 2, horizontal=True)
+    # curlies: lone pair on C -> carbonyl C ; C=O bond -> O
+    s.curly((cx - 6, ny - 22), (cx - 2, cy + 10), bend=-22)
+    s.curly((cx + 8, cy - L * .3), (ox + 13, oy + 7), bend=34)
     xend = max(a[0] for a in a1) + 30
     ax0 = xend + 20
     s.arrow((ax0, cy - 10), (ax0 + 46, cy - 10))
     ox2 = ax0 + 46 + 40
     a2 = s.mol(inter[0], inter[1], ox2, 0)
     cx2, cy2 = a2[cidx][0], a2[cidx][1]
-    s.dots(cx2 - 14, cy2 - L - 14, 2, horizontal=False)
-    s.dots(cx2 + 2, cy2 - L - 26, 2)
-    s.text(cx2 + 18, cy2 - L - 14, "−", 18)
+    s.dots(cx2, cy2 - L - 18, 2, horizontal=True)
+    s.text(cx2 - 20, cy2 - L - 8, "−", 18)
     hx, hy = cx2 + 62, cy2 - L - 22
     s.text(hx, hy + 6, "H^+", 18)
-    s.curly((cx2 + 2, cy2 - L - 26), (hx - 14, hy + 2), bend=-18)
+    s.curly((cx2 + 4, cy2 - L - 22), (hx - 14, hy + 2), bend=-18)
     ax1 = max(a[0] for a in a2) + 70
     s.arrow((ax1, cy - 10), (ax1 + 46, cy - 10))
     s.mol(prod[0], prod[1], ax1 + 46 + 40, 0)

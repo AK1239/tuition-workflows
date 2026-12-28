@@ -106,6 +106,8 @@ ol{margin:1mm 0;padding-left:8mm}
 
 
 def source(subject, code, q):
+    if code == "ws":                            # a question taken from Akil's own worksheet (image in src/ws_q<n>.png)
+        return "Worksheet question"
     return f"{subject}/{code[4:]}/{SERIES[code[0]]}/{code[1:3]} Q{q}"
 
 
@@ -122,6 +124,8 @@ def crop(T, Q, again):
     for items in Q.MCQ.values():
         for spec, _, _ in items:
             out = mcq_image(spec)
+            if spec.startswith("ws:"):
+                continue
             if again or not os.path.exists(out):
                 code, q = spec.split(":")
                 P.crop_mcq(T.PAPERS, code, int(q), out)
@@ -140,6 +144,9 @@ def verify_keys(T, Q):
             if spec in seen:
                 wrong.append(f"{spec} is used twice")
             seen.add(spec)
+            if code == "ws":                    # worksheet image: no official mark scheme on file
+                unchecked.append(spec)
+                continue
             if code not in keys:
                 keys[code] = P.mcq_key(T.PAPERS, code)
             official = (keys[code] or {}).get(int(q))
