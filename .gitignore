@@ -14,3 +14,19 @@ marking/*/marked/
 marking/*/q/
 _preview.png
 marking/alkenes/q_*.png
+# worksheet inputs and past-paper crops: large, and Cambridge's copyright; they stay on the PC
+chemistry/*/dx/
+chemistry/*/src/
+chemistry/*/q/
+chemistry/*/crops/
+chemistry/*/mj/
+intake_report.txt
+chemistry/schemes/**/_*.html
+chemistry/schemes/**/*.pdf
+chemistry/schemes/**/*.png
+chemistry/schemes/**/*.webp
+# students' work is private (this repository is public): commit only the marking script
+marking/*/photos/
+marking/*/*.pdf
+marking/*/*.png
+chemistry/schemes/propene_sheet/
