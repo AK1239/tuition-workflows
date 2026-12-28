@@ -1,0 +1,7 @@
+# generated: cropped past-paper images and built pages
+src/
+_questions.html
+_answers.html
+_notes.html
+build/
+_dt.*

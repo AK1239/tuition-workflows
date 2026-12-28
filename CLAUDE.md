@@ -36,6 +36,8 @@ Owner: Akil (Tanzania). Turns worksheets/past-paper PDFs into clean study docume
 - Kinematics and Physical Quantities are done (physics/ folder, restyled).
 - Topic 4 notes + past-paper questions (Forces, Density and Pressure) is done: physics/forces_density_pressure/ (the worked example for topic-notes).
 - Alcohols (9701 16.1) notes + past-paper questions is done: chemistry/alcohols_notes/.
+- Carbonyl compounds (9701 17.1) notes + past-paper questions with step-by-step answers is done: chemistry/carbonyl_notes/ (own answers: the 7 worksheet MCQs).
+- AS Organic Chemistry complete notes (9701 topics 13 to 22, one compiled PDF) is done: chemistry/organic_notes/ (build with its make.py; pulls in the alcohols and carbonyl notes).
 - Physical Chemistry (Ideal Gases, Bonding, Equilibria, Rate of Reactions) is done: chemistry/physical/ (own-answer list in its NOTES.md).
 
 ## To do next
