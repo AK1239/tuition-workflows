@@ -4,7 +4,7 @@ Owner: Akil (Tanzania). Turns worksheets/past-paper PDFs into clean study docume
 
 ## Standing rules (always apply)
 - Two outputs per job: (1) questions only, (2) questions with the answer directly below each question.
-- Structure: group by topic; inside each topic, MCQ first, then structured questions. Cover page + contents table; topic heading pages.
+- Structure: group by topic; inside each topic, MCQ first, then structured questions. Cover page + contents table; topic heading pages (practice worksheets: no cover, contents or heading pages).
 - Font: Gill Sans (MT). Footer on EVERY page, bottom centre: "© Akil Chem Tuitions | +255 783 845 395".
 - No "Please note" boxes or similar notes.
 - Questions: use the original page images, cropped cleanly (no clipped figures, no dark scan bars).
@@ -28,6 +28,7 @@ Owner: Akil (Tanzania). Turns worksheets/past-paper PDFs into clean study docume
 - Intake: `python3 toolkit/intake.py <file|zip> <subject-dir> --topic "<Topic>" --key <short>`
 - Build (both PDFs + checks -> output/): `python3 toolkit/build.py chemistry/organic [--downloads]`
 - Procedure lives in the skill: .claude/skills/worksheet-qa/SKILL.md (use it for any new worksheet).
+- Short practice worksheet from past papers, limited to what has been taught: use .claude/skills/practice-worksheet/SKILL.md (`python3 toolkit/worksheet.py new <dir>`, then `python3 toolkit/worksheet.py <dir>`). Akil's preferred worksheet style: title band instead of a cover, no paper codes printed, 10 pages at most unless he says otherwise. Example: chemistry/alcohols_ws4/.
 - Topic notes with past-paper questions after each section: use .claude/skills/topic-notes/SKILL.md (`python3 toolkit/topicnotes.py new <dir>`, then `python3 toolkit/topicnotes.py <dir>`).
 - A new subject = new dir with config.py (TITLE, BLURB, FILENAME, TOPICS) + t_*.py topic files.
 

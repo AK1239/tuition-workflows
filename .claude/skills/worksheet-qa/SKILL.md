@@ -5,6 +5,8 @@ description: Turn worksheets / past-paper PDFs / DOCX / ZIPs into Akil Chem Tuit
 
 # worksheet-qa
 
+Making a new worksheet, or adding questions to a half-finished one, is a different job: use `../practice-worksheet/SKILL.md`.
+
 Read CLAUDE.md (repo root) first: it holds the standing rules (footer, font, structure, drawing style, answer sourcing). Do not ask Akil to repeat them.
 
 ## Steps
